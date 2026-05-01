@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+</div>
+</section>
+
+
+<section class="card">
+<h2>Site Controls</h2>
+<div class="row">
+<label for="siteControlMode">Mode</label>
+<select id="siteControlMode">
+<option value="all">Allow all sites</option>
+<option value="allowlist">Allowlist only</option>
+<option value="blocklist">Blocklist except</option>
+<option value="disabled">Disabled</option>
+</select>
+</div>
+<div class="grid">
+<div class="col">
+<label for="allowedSites">Allowed Sites (one per line or comma‑separated)</label>
+<textarea id="allowedSites" placeholder="amazon.com, store.example">
+</textarea>
+</div>
+<div class="col">
+<label for="blockedSites">Blocked Sites (one per line or comma‑separated)</label>
+<textarea id="blockedSites" placeholder="checkout.badsite">
+</textarea>
+</div>
+</div>
+</section>
+
+
+<section class="card">
+<h2>CSV & Locale</h2>
+<div class="grid">
+<div class="col">
+<label for="defaultCurrency">Default Currency</label>
+<select id="defaultCurrency">
+<option value="USD">USD</option>
+<option value="EUR">EUR</option>
+<option value="GBP">GBP</option>
+<option value="INR">INR</option>
+<option value="JPY">JPY</option>
+</select>
+</div>
+<div class="col">
+<label for="numberFormat">Number Format</label>
+<select id="numberFormat">
+<option value="US">US (1,234.56)</option>
+<option value="EU">EU (1.234,56)</option>
+<option value="IN">India (1,23,456.78)</option>
+</select>
+</div>
+<div class="col">
+<label for="csvLineEndings">CSV Line Endings</label>
+<select id="csvLineEndings">
+<option value="CRLF">Windows (CRLF)</option>
+<option value="LF">Unix/macOS (LF)</option>
+</select>
+</div>
+</div>
+</section>
+
+
+<section class="card actions">
+<div class="left">
+<button id="saveBtn" class="btn primary">Save</button>
+<button id="resetBtn" class="btn">Reset to Defaults</button>
+</div>
+<div class="right">
+<input type="file" id="importFile" accept="application/json" hidden />
+<button id="importBtn" class="btn">Import Settings</button>
+<button id="exportBtn" class="btn">Export Settings</button>
+</div>
+</section>
+
+
+<p id="status" role="status" aria-live="polite" class="status"></p>
+
+
+<footer>
+<a id="openPrivacy" href="#">Privacy Policy</a>
+</footer>
+</div>
+
+
+<script src="options.js"></script>
+</body>
+</html>

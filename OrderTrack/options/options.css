@@ -1,0 +1,45 @@
+:root{
+--bg:#0a0b0e; /* dark canvas w/ soft contrast */
+--card:#12141a;
+--muted:#9aa3af;
+--text:#f5f7fb;
+--accent:#667eea;
+--accent-2:#764ba2;
+--border:#1f2430;
+--ok:#10b981;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font:14px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";color:var(--text);background:linear-gradient(180deg,#0b0d12, #0c0f17)}
+.container{max-width:880px;margin:40px auto;padding:0 20px}
+header{margin-bottom:18px}
+h1{margin:0 0 6px;font-size:24px}
+.subtitle{margin:0;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 16px;margin:14px 0;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.card h2{margin:0 0 12px;font-size:16px}
+.row{display:flex;gap:16px;align-items:center;margin:10px 0}
+label{font-weight:600}
+select, textarea{width:100%;background:#0e1118;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;outline:none}
+textarea{min-height:110px;resize:vertical}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(3,1fr)}
+.col{display:flex;flex-direction:column;gap:8px}
+.actions{display:flex;align-items:center;justify-content:space-between}
+.btn{appearance:none;border:1px solid var(--border);background:#0e1118;color:var(--text);padding:10px 14px;border-radius:10px;font-weight:600;cursor:pointer}
+.btn:hover{border-color:#2a3140}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));border:none}
+.status{height:20px;color:var(--ok);margin:6px 2px}
+footer{margin-top:12px}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+
+/* toggle switch */
+.switch{display:inline-flex;align-items:center;gap:10px;cursor:pointer}
+.switch input{display:none}
+.switch .slider{position:relative;width:48px;height:26px;background:#2a3140;border-radius:999px;transition:.2s}
+.switch .slider::before{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%;transition:.2s}
+.switch input:checked + .slider{background:linear-gradient(135deg,var(--accent),var(--ok))}
+.switch input:checked + .slider::before{transform:translateX(22px)}
+
+
+@media (max-width:900px){.grid{grid-template-columns:1fr}}

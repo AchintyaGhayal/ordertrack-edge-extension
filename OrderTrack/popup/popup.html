@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OrderTrack</title>
+  <link rel="stylesheet" href="popup.css"/>
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="logo-container">
+        <h1 class="logo-text">OrderTrack</h1>
+      </div>
+      <div class="header-stats">
+        <span class="stat-label">This Month</span>
+        <span class="stat-value" id="monthlyTotal" aria-live="polite">$0.00</span>
+      </div>
+    </header>
+
+    <main class="popup-main">
+      <!-- Stats -->
+      <section class="stats-section" aria-label="Monthly Statistics">
+        <div class="stat-card">
+          <div class="stat-info">
+            <span class="stat-number" id="orderCount" aria-live="polite">0</span>
+            <span class="stat-text">Orders</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-info">
+            <span class="stat-number" id="avgOrder" aria-live="polite">$0</span>
+            <span class="stat-text">Avg Order</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Controls -->
+      <section class="controls-section" aria-label="Extension Controls">
+        <div class="control-group">
+          <label class="toggle-label">
+            <input type="checkbox" id="autoCaptureToggle" class="toggle-input" aria-describedby="auto-capture-desc"/>
+            <span class="toggle-slider" aria-hidden="true"></span>
+            <span class="toggle-text">Auto-Capture</span>
+          </label>
+          <div id="auto-capture-desc" class="sr-only">
+            Automatically detect and capture receipts from purchase confirmation pages.
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button id="manualCaptureBtn" class="btn btn-primary">Capture This Page</button>
+        </div>
+
+        <!-- Export (DROPDOWN) -->
+        <div class="export-section">
+          <div class="export-header">
+            <label class="export-label" for="monthSelect">Export Month:</label>
+            <select id="monthSelect" class="month-select" aria-label="Select month to export">
+              <!-- Populated by JavaScript -->
+            </select>
+          </div>
+          <button id="exportCsvBtn" class="btn btn-secondary">Export CSV</button>
+        </div>
+      </section>
+
+      <!-- Recent -->
+      <section class="recent-section" aria-label="Recent Orders">
+        <h3 class="section-title">Recent Orders</h3>
+        <div id="recentOrders" class="recent-orders" role="list" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="popup-footer">
+      <button id="optionsBtn" class="footer-btn" aria-label="Open Settings">Settings</button>
+      <button id="privacyBtn" class="footer-btn" aria-label="View Privacy Policy">Privacy</button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
